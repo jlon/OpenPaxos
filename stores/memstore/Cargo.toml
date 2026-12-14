@@ -8,13 +8,13 @@ repository.workspace = true
 description = "OpenPaxos in-memory reference LogStore and StateMachine. Copy this to start your own."
 keywords = ["paxos", "consensus", "in-memory"]
 categories = ["algorithms", "development-tools::testing"]
-readme = "../README.md"
+readme = "../../README.md"
 
 [dependencies]
 openpaxos-types = { workspace = true }
 
 [dev-dependencies]
-openpaxos-testing = { workspace = true }
+openpaxos-testing = { path = "../../openpaxos-testing" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 
 [lints]

@@ -19,7 +19,7 @@ openpaxos-core = { workspace = true }
 tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
 
 [dev-dependencies]
-openpaxos-runtime = { workspace = true }
+openpaxos-runtime = { path = "../openpaxos-runtime" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
 
 [lints]

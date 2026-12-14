@@ -8,7 +8,7 @@ repository.workspace = true
 description = "OpenPaxos crash-safe persistent disk WAL LogStore with CRC32 framing and atomic compaction"
 keywords = ["paxos", "consensus", "wal", "storage"]
 categories = ["algorithms", "database-implementations"]
-readme = "../README.md"
+readme = "../../README.md"
 
 [dependencies]
 bincode = "1"
@@ -17,8 +17,8 @@ serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", features = ["rt"] }
 
 [dev-dependencies]
-openpaxos-memstore = { workspace = true }
-openpaxos-testing = { workspace = true }
+openpaxos-memstore = { path = "../memstore" }
+openpaxos-testing = { path = "../../openpaxos-testing" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 
 [lints]

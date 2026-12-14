@@ -21,7 +21,7 @@ tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
 # `tests/ordering.rs` 用 `OrderedTransport`/`DuplicatingTransport` 验 runtime 的
 # 保序与幂等契约。dev-dependency 不构成循环：`openpaxos-testing` 只依赖 core/engine/types。
-openpaxos-testing = { workspace = true }
+openpaxos-testing = { path = "../openpaxos-testing" }
 
 [lints]
 workspace = true
