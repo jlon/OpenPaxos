@@ -1,0 +1,27 @@
+[package]
+name = "openpaxos-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenPaxos facade: one struct to start a node, write, read and change membership"
+keywords = ["paxos","consensus","distributed","replication"]
+categories = ["algorithms","database-implementations"]
+readme = "../README.md"
+
+[dependencies]
+openpaxos-types = { workspace = true, features = ["serde"] }
+openpaxos-engine = { workspace = true }
+openpaxos-core = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+# `tests/ordering.rs` 用 `OrderedTransport`/`DuplicatingTransport` 验 runtime 的
+# 保序与幂等契约。dev-dependency 不构成循环：`openpaxos-testing` 只依赖 core/engine/types。
+openpaxos-testing = { workspace = true }
+
+[lints]
+workspace = true

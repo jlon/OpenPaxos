@@ -1,0 +1,25 @@
+[package]
+name = "openpaxos-walstore"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenPaxos crash-safe persistent disk WAL LogStore with CRC32 framing and atomic compaction"
+keywords = ["paxos", "consensus", "wal", "storage"]
+categories = ["algorithms", "database-implementations"]
+readme = "../README.md"
+
+[dependencies]
+bincode = "1"
+openpaxos-types = { workspace = true, features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+openpaxos-memstore = { workspace = true }
+openpaxos-testing = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

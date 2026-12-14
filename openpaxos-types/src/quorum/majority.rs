@@ -1,0 +1,1 @@
+//! 见 [`super::Majority`]。

@@ -1,0 +1,22 @@
+[package]
+name = "openpaxos-multi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenPaxos Multi-Paxos-Group host: sharded pollers, cross-group WAL batching, multiplexed transport, and group hibernation"
+keywords = ["paxos", "consensus", "multi-raft", "distributed", "sharding"]
+categories = ["algorithms", "database-implementations"]
+readme = "../README.md"
+
+[dependencies]
+bincode = "1"
+openpaxos-engine = { workspace = true }
+openpaxos-types = { workspace = true, features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time", "net", "io-util", "macros"] }
+tracing = "0.1"
+
+[lints]
+workspace = true

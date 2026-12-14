@@ -1,0 +1,21 @@
+[package]
+name = "openpaxos-memstore"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenPaxos in-memory reference LogStore and StateMachine. Copy this to start your own."
+keywords = ["paxos", "consensus", "in-memory"]
+categories = ["algorithms", "development-tools::testing"]
+readme = "../README.md"
+
+[dependencies]
+openpaxos-types = { workspace = true }
+
+[dev-dependencies]
+openpaxos-testing = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true

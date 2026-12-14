@@ -1,0 +1,26 @@
+[package]
+name = "openpaxos-testing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Reusable contract test suites and a deterministic simulator for OpenPaxos"
+keywords = ["paxos","consensus","testing","simulation"]
+categories = ["algorithms","development-tools::testing"]
+readme = "../README.md"
+
+[dependencies]
+openpaxos-types = { workspace = true }
+openpaxos-engine = { workspace = true }
+openpaxos-core = { workspace = true }
+# `MemListener::recv` 在「所有队列都空」时 `yield_now` 让出执行权：套件本身是
+# `async fn`，而 `[dev-dependencies]` 里的 tokio 对库代码不可见。
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+
+[dev-dependencies]
+openpaxos-runtime = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+
+[lints]
+workspace = true

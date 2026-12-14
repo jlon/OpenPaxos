@@ -1,0 +1,21 @@
+[package]
+name = "openpaxos-bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Industrial performance benchmarks for OpenPaxos (Engine, Group Commit, ReadIndex, TCP+WAL)"
+publish = false
+
+[dependencies]
+kv-tcp = { path = "../kv-tcp" }
+openpaxos = { workspace = true, features = ["testing"] }
+openpaxos-engine = { workspace = true }
+openpaxos-memstore = { workspace = true }
+openpaxos-multi = { workspace = true }
+openpaxos-walstore = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "kv-tcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "A runnable three-node persistent KV cluster over real async TCP and WalLog"
+default-run = "kv-tcp"
+publish = false
+
+[dependencies]
+bincode = "1"
+openpaxos = { workspace = true }
+openpaxos-memstore = { workspace = true }
+openpaxos-walstore = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time", "sync"] }
+
+[dev-dependencies]
+openpaxos = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

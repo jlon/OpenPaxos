@@ -1,0 +1,25 @@
+[package]
+name = "openpaxos-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenPaxos runtime: single-task event loop, IO workers, replication"
+keywords = ["paxos","consensus","distributed","runtime"]
+categories = ["algorithms","database-implementations"]
+readme = "../README.md"
+
+[dependencies]
+openpaxos-types = { workspace = true, features = ["serde"] }
+openpaxos-engine = { workspace = true }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+serde = { version = "1", features = ["derive"] }
+bincode = "1"
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[lints]
+workspace = true

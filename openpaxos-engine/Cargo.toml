@@ -1,0 +1,12 @@
+[package]
+name = "openpaxos-engine"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# 唯一依赖：`DESIGN.md` D2 —— 「引擎不碰 I/O」由 Cargo 强制而非 code review。
+openpaxos-types = { workspace = true }
+
+[lints]
+workspace = true

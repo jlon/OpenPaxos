@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  # 让 warning 变成构建失败：本项目靠这条纪律维持 zero-warning 基线。
+  RUSTFLAGS: -D warnings
+
+jobs:
+  test:
+    name: test / ${{ matrix.os }} / ${{ matrix.toolchain }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        toolchain: [stable, "1.85"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --all-targets
+      - run: cargo test --workspace --doc
+
+  lint:
+    name: clippy + fmt + doc
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets
+      - run: cargo doc --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo doc -p openpaxos --features testing --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  # 引擎不许碰 I/O：这条由依赖图强制，也要由 CI 强制，
+  # 否则某天有人加一行 `use std::fs` 只在本地过。
+  engine-is-pure:
+    name: engine depends only on types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: openpaxos-engine must depend only on openpaxos-types
+        run: |
+          cargo tree -p openpaxos-engine --edges normal --prefix none \
+            | sed 's/ v.*//' | sort -u \
+            | grep -v '^openpaxos-engine$' \
+            | tee /tmp/deps.txt
+          if grep -qv '^openpaxos-types$' /tmp/deps.txt; then
+            echo "::error::openpaxos-engine 依赖了 types 之外的 crate（违反 DESIGN.md D2）"
+            cat /tmp/deps.txt
+            exit 1
+          fi
+
+  package:
+    name: crates package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # 打包是最接近「使用者 cargo add 之后拿到什么」的检查：
+      # 漏文件、漏 license、path 依赖未带 version 都会在这里暴露。
+      #
+      # 只能验最底层的 `openpaxos-types`：它没有 workspace 内部依赖。其余 crate 的
+      # `cargo package` 会去 crates.io 找尚未发布的 `openpaxos-types` 而失败——这是
+      # 发布顺序问题（types → engine → core → runtime → openpaxos），不是配置错误。
+      # 发布顺序由 `cargo publish` 的依赖解析强制执行，见 CONTRIBUTING.md。
+      - run: cargo package -p openpaxos-types
+      # 许可证必须随包分发：`cargo package` 只收 crate 目录内的文件，
+      # 靠各 crate 根目录的符号链接把仓库根的 LICENSE 带进来。
+      - name: packaged crate must ship MIT license text
+        run: |
+          cargo package -p openpaxos-types --list | tee /tmp/list.txt
+          grep -qx 'LICENSE' /tmp/list.txt

@@ -1,0 +1,18 @@
+[package]
+name = "kv-mem"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "A runnable three-node in-memory KV on top of OpenPaxos"
+publish = false
+
+[dependencies]
+# 示例就该示范使用者的真实写法：一个门面依赖，加一个参照存储实现。
+openpaxos = { workspace = true, features = ["testing"] }
+openpaxos-memstore = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[lints]
+workspace = true

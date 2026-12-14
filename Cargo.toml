@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = [
+    "openpaxos",
+    "openpaxos-types",
+    "openpaxos-engine",
+    "openpaxos-core",
+    "openpaxos-runtime",
+    "openpaxos-multi",
+    "openpaxos-testing",
+    "stores/memstore",
+    "stores/walstore",
+    "examples/kv-mem",
+    "examples/kv-tcp",
+    "examples/bench",
+]
+exclude = ["refs"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/jlon/openpaxos"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[workspace.dependencies]
+openpaxos = { path = "openpaxos", version = "0.1.0" }
+openpaxos-types = { path = "openpaxos-types", version = "0.1.0" }
+openpaxos-engine = { path = "openpaxos-engine", version = "0.1.0" }
+openpaxos-core = { path = "openpaxos-core", version = "0.1.0" }
+openpaxos-runtime = { path = "openpaxos-runtime", version = "0.1.0" }
+openpaxos-multi = { path = "openpaxos-multi", version = "0.1.0" }
+openpaxos-testing = { path = "openpaxos-testing", version = "0.1.0" }
+openpaxos-memstore = { path = "stores/memstore", version = "0.1.0" }
+openpaxos-walstore = { path = "stores/walstore", version = "0.1.0" }

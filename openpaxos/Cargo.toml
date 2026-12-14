@@ -1,0 +1,35 @@
+[package]
+name = "openpaxos"
+description = "OpenPaxos: a Paxos consensus toolkit. Bring your own storage, state machine and network."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../README.md"
+keywords = ["paxos", "consensus", "distributed", "replication", "raft"]
+categories = ["algorithms", "database-implementations"]
+
+[features]
+default = []
+# Multi-Paxos-Group 宿主（单进程托管数千共识组、跨组 WAL 批写、多路复用传输与空闲休眠）。
+multi = ["dep:openpaxos-multi"]
+# 契约套件与确定性模拟器。只在 dev-dependencies 里开。
+testing = ["dep:openpaxos-testing"]
+
+[dependencies]
+openpaxos-types = { workspace = true, features = ["serde"] }
+openpaxos-engine = { workspace = true }
+openpaxos-core = { workspace = true }
+openpaxos-runtime = { workspace = true }
+openpaxos-multi = { workspace = true, optional = true }
+openpaxos-testing = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+openpaxos-testing = { workspace = true }
+openpaxos-memstore = { workspace = true }
+
+[lints]
+workspace = true

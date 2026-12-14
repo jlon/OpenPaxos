@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 412" width="880" height="412" role="img" aria-label="OpenPaxos layered architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 13.5px; font-weight: 600; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #475569; }
+      .small { font-size: 10.5px; fill: #64748b; }
+      .item { font-size: 11.5px; font-weight: 500; fill: #1e293b; }
+      .badge-text { font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em; }
+    </style>
+  </defs>
+
+  <!-- Layer 1: Facades -->
+  <rect x="20" y="14" width="410" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="38" class="mono title">Paxos&lt;C&gt;</text>
+  <text x="36" y="58" class="sans sub">Type-erased, cloneable API · write · 0-RTT lease read · follower read</text>
+
+  <rect x="450" y="14" width="410" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="466" y="38" class="mono title">MultiPaxos&lt;G, C&gt;</text>
+  <text x="466" y="58" class="sans sub">Sharded pollers · cross-group WAL batching · idle hibernation</text>
+
+  <!-- Connector: Layer 1 -> Layer 2 -->
+  <path d="M 208 76 L 208 112" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 672 76 L 672 112" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="208" y1="94" x2="672" y2="94" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="330" y="84" width="220" height="19" rx="4" fill="#ffffff"/>
+  <text x="440" y="97" text-anchor="middle" class="mono small">Propose · ReadIndex · Membership</text>
+
+  <!-- Layer 2 Left: Pure Engine -->
+  <rect x="20" y="116" width="376" height="156" rx="8" fill="#fffbeb" fill-opacity="0.55" stroke="#d97706" stroke-width="1.25"/>
+  <text x="36" y="140" class="mono title">openpaxos-engine</text>
+  <rect x="314" y="125" width="66" height="19" rx="9.5" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+  <text x="347" y="138" text-anchor="middle" class="mono badge-text" fill="#b45309">ZERO I/O</text>
+
+  <rect x="36" y="154" width="166" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="119" y="176" text-anchor="middle" class="sans item">Ballot &amp; Pre-Vote</text>
+
+  <rect x="214" y="154" width="166" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="297" y="176" text-anchor="middle" class="sans item">Flexible Quorums (R+W&gt;N)</text>
+
+  <rect x="36" y="200" width="166" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="119" y="222" text-anchor="middle" class="sans item">Joint Consensus</text>
+
+  <rect x="214" y="200" width="166" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="297" y="222" text-anchor="middle" class="sans item">3-State Flow Control</text>
+
+  <text x="208" y="257" text-anchor="middle" class="mono small">Event -&gt; Actions  ·  10k-seed deterministic sim</text>
+
+  <!-- Bidirectional Connector: Engine <-> Runtime -->
+  <line x1="402" y1="194" x2="478" y2="194" stroke="#64748b" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="440" y="185" text-anchor="middle" class="mono small">Event</text>
+  <text x="440" y="210" text-anchor="middle" class="mono small">Actions</text>
+
+  <!-- Layer 2 Right: Async Runtime -->
+  <rect x="484" y="116" width="376" height="156" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="500" y="140" class="mono title">openpaxos-core / shards</text>
+  <rect x="720" y="125" width="124" height="19" rx="9.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="782" y="138" text-anchor="middle" class="mono badge-text" fill="#475569">tracing · Prometheus</text>
+
+  <rect x="500" y="152" width="344" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="512" y="168" class="mono item">LogWorker</text>
+  <text x="832" y="168" text-anchor="end" class="sans small">WAL group-commit coalescing</text>
+
+  <rect x="500" y="182" width="344" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="512" y="198" class="mono item">PeerWorker</text>
+  <text x="832" y="198" text-anchor="end" class="sans small">2-lane ctrl priority · T1 FIFO</text>
+
+  <rect x="500" y="212" width="344" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="512" y="228" class="mono item">SmWorker</text>
+  <text x="832" y="228" text-anchor="end" class="sans small">async apply · blocking snapshot</text>
+
+  <rect x="500" y="242" width="344" height="24" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="512" y="258" class="mono item">LogCache</text>
+  <text x="832" y="258" text-anchor="end" class="sans small">hot in-memory zero-disk read</text>
+
+  <!-- Connector: Runtime -> Layer 3 Traits -->
+  <path d="M 672 272 L 672 292" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M 154 312 L 154 292 L 726 292 L 726 312" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M 440 292 L 440 312" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="398" y="283" width="84" height="18" rx="4" fill="#ffffff"/>
+  <text x="440" y="295" text-anchor="middle" class="mono small">Async I/O</text>
+
+  <!-- Layer 3: Pluggable Traits -->
+  <rect x="20" y="316" width="268" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="36" y="338" class="mono title">LogStore</text>
+  <text x="272" y="338" text-anchor="end" class="mono small">trait</text>
+  <line x1="36" y1="348" x2="272" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="368" class="mono item">WalLog · WalMultiLog</text>
+  <text x="36" y="385" class="sans small">24B offset index · pread · O(1) GC</text>
+
+  <rect x="306" y="316" width="268" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="322" y="338" class="mono title">StateMachine</text>
+  <text x="558" y="338" text-anchor="end" class="mono small">trait</text>
+  <line x1="322" y1="348" x2="558" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="322" y="368" class="mono item">MemSm · SnapshotStore</text>
+  <text x="322" y="385" class="sans small">streaming chunked CRC32 snapshots</text>
+
+  <rect x="592" y="316" width="268" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="608" y="338" class="mono title">Network</text>
+  <text x="844" y="338" text-anchor="end" class="mono small">trait</text>
+  <line x1="608" y1="348" x2="844" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="608" y="368" class="mono item">TcpNet · TcpMultiNet</text>
+  <text x="608" y="385" class="sans small">WireEnvelope TLV · HMAC-SHA256</text>
+</svg>
