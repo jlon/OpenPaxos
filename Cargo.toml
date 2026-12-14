@@ -21,7 +21,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 license = "MIT"
-repository = "https://github.com/jlon/openpaxos"
+repository = "https://github.com/jlon/OpenPaxos"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
